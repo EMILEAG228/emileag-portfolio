@@ -3,1506 +3,928 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EMILE AG | AGBABLI Yawo Emile - Portfolio Systèmes Réseau & Dev</title>
-  <meta name="description" content="Portfolio d'AGBABLI Yawo Emile alias EMILE AG - Étudiant 3e année Systèmes Réseau Informatique ESGIS, Développeur, Électrotechnicien. Projet AmiBa Chat, Stage CEET, compétences SysAdmin, Réseau, Dev.">
-  <meta name="keywords" content="EMILE AG, AGBABLI Yawo Emile, ESGIS, Réseau Informatique, SysAdmin, Développeur Togo, AmiBa Chat, CEET, Électrotechnique">
+  <title>EMILE AG | AGBABLI Yawo Emile — Systèmes Réseau & Développement</title>
+  <meta name="description" content="Portfolio d'AGBABLI Yawo Emile alias EMILE AG — Étudiant 3e année Systèmes Réseau Informatique ESGIS, Développeur, Électrotechnicien. Projet AmiBa Chat, Stage CEET.">
+  <meta name="keywords" content="EMILE AG, AGBABLI Yawo Emile, ESGIS, Réseau Informatique, SysAdmin, Développeur Togo, AmiBa Chat, CEET">
   <meta name="author" content="AGBABLI Yawo Emile">
- <link rel="icon" type="image/png" sizes="32x32" href="https://emileag.art.blog/wp-content/uploads/2023/06/img-20230409-wa0002-1.jpg?w=756"
-  <!-- Open Graph / Facebook -->
+  <link rel="icon" type="image/png" href="https://emileag.art.blog/wp-content/uploads/2023/06/img-20230409-wa0002-1.jpg?w=756">
+
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://emileag.dev">
-  <meta property="og:title" content="EMILE AG | Portfolio Futuriste">
+  <meta property="og:title" content="EMILE AG | Portfolio">
   <meta property="og:description" content="Étudiant 3e année Systèmes Réseau Informatique ESGIS | Dev | Électrotechnique | Stage CEET">
   <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop">
-  
-  <!-- Twitter -->
+
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:title" content="EMILE AG | Portfolio Futuriste">
+  <meta property="twitter:title" content="EMILE AG | Portfolio">
   <meta property="twitter:description" content="Étudiant 3e année Systèmes Réseau Informatique ESGIS | Dev | Électrotechnique">
-  
-  <!-- Preload Fonts -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- GSAP + ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
-  
-  <!-- Spline Runtime -->
-  <script type="module">
-    import { Application } from 'https://unpkg.com/@splinetool/runtime@1.9.28/build/runtime.js';
-    window.SplineApp = Application;
-  </script>
 
   <style>
-    /* ==================== CSS VARIABLES ==================== */
     :root {
-      --color-bg: #0A0A0F;
-      --color-cyan: #00F5FF;
-      --color-violet: #8A2BE2;
-      --color-white: #F5F5F5;
-      --color-gray: #1A1A24;
+      --bg: #0B0F14;
+      --bg-soft: #11161D;
+      --surface: #151B24;
+      --border: rgba(255,255,255,0.08);
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --accent: #22D3EE;
+      --accent-2: #818CF8;
+      --accent-3: #34D399;
       --font-title: 'Space Grotesk', sans-serif;
       --font-body: 'Inter', sans-serif;
-      --glass-bg: rgba(255, 255, 255, 0.05);
-      --glass-border: rgba(255, 255, 255, 0.1);
-      --shadow-neon: 0 0 20px rgba(0, 245, 255, 0.3);
-      --shadow-violet: 0 0 20px rgba(138, 43, 226, 0.3);
     }
 
-    /* ==================== BASE STYLES ==================== */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-snap-type: y mandatory;
-      overflow-x: hidden;
-    }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
 
     body {
       font-family: var(--font-body);
-      background: var(--color-bg);
-      color: var(--color-white);
-      cursor: none;
+      background: var(--bg);
+      color: var(--text);
       overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, h4, h5, h6 {
-      font-family: var(--font-title);
-      font-weight: 700;
-    }
+    h1,h2,h3,h4,h5,h6 { font-family: var(--font-title); font-weight: 700; letter-spacing: -0.02em; }
 
-    section {
-      min-height: 100vh;
-      scroll-snap-align: start;
-      position: relative;
-      padding: 6rem 1rem;
-    }
+    ::selection { background: var(--accent); color: #0B0F14; }
 
-    img {
-      max-width: 100%;
-      height: auto;
-    }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-    /* ==================== LOADER ==================== */
+    /* ===== LOADER ===== */
     #loader {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: var(--color-bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 2rem;
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1.5rem;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-ring {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.08);
+      border-top-color: var(--accent);
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-label {
+      font-family: var(--font-title); font-size: .8rem; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--muted);
     }
 
-    .loader-text {
-      font-family: var(--font-title);
-      font-size: 1.5rem;
-      background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: pulse 1.5s ease-in-out infinite;
-    }
-
-    .loader-bar {
-      width: 300px;
-      height: 4px;
-      background: var(--color-gray);
-      border-radius: 10px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .loader-progress {
-      height: 100%;
-      background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
-      width: 0%;
-      box-shadow: var(--shadow-neon);
-    }
-
-    /* ==================== CUSTOM CURSOR ==================== */
-    .cursor {
-      width: 20px;
-      height: 20px;
-      border: 2px solid var(--color-cyan);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9998;
-      transition: width 0.3s, height 0.3s;
-      mix-blend-mode: difference;
-    }
-
-    .cursor-follower {
-      width: 40px;
-      height: 40px;
-      background: radial-gradient(circle, rgba(0,245,255,0.15) 0%, transparent 70%);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 9997;
-      transition: transform 0.15s ease-out;
-    }
-
-    .cursor-grow {
-      width: 60px;
-      height: 60px;
-      border-color: var(--color-violet);
-    }
-
-    /* ==================== NAVIGATION ==================== */
+    /* ===== NAV ===== */
     nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      backdrop-filter: blur(20px);
-      background: var(--glass-bg);
-      border-bottom: 1px solid var(--glass-border);
-      transition: all 0.3s ease;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      transition: background .3s ease, border-color .3s ease, padding .3s ease;
+      border-bottom: 1px solid transparent;
     }
-
-    .nav-scrolled {
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .nav-link {
-      position: relative;
-      transition: color 0.3s ease;
-    }
-
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
-      transition: width 0.3s ease;
-    }
-
-    .nav-link.active::after,
-    .nav-link:hover::after {
-      width: 100%;
-    }
-
-    .nav-link.active {
-      color: var(--color-cyan);
-    }
-
-    /* ==================== GLASSMORPHISM ==================== */
-    .glass {
-      background: var(--glass-bg);
+    nav.scrolled {
+      background: rgba(11,15,20,0.85);
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border-bottom-color: var(--border);
+    }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 1.1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: var(--font-title); font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em; display: flex; align-items: center; gap: .5rem; }
+    .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .nav-links { display: none; gap: 2rem; align-items: center; }
+    .nav-links a { font-size: .875rem; font-weight: 500; color: var(--muted); transition: color .2s; position: relative; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+    }
+    .nav-cta {
+      display: none; padding: .55rem 1.1rem; font-size: .8rem; font-weight: 600;
+      border-radius: 8px; background: var(--text); color: var(--bg);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(34,211,238,.25); }
+
+    .burger { display: flex; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .burger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all .3s ease; }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; flex-direction: column; gap: .25rem;
+      padding: 1rem 1.5rem 1.5rem;
+      background: rgba(11,15,20,0.97); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { padding: .7rem 0; font-size: .95rem; color: var(--muted); border-bottom: 1px solid var(--border); }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .nav-cta { display: inline-block; }
+      .burger { display: none; }
     }
 
-    .glass:hover {
-      border-color: var(--color-cyan);
-      box-shadow: 0 8px 32px 0 rgba(0, 245, 255, 0.2), var(--shadow-neon);
-      transform: translateY(-5px);
+    /* ===== LAYOUT ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 6rem 0; position: relative; }
+    .section-head { margin-bottom: 3.5rem; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .75rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--accent); }
+    .section-title { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; }
+    .section-title .muted { color: var(--muted); font-weight: 400; }
+
+    /* ===== HERO ===== */
+    #hero { min-height: 100vh; display: flex; align-items: center; padding-top: 6rem; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr .9fr; } }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .4rem .9rem; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: .75rem; font-weight: 500; color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge .pulse {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent-3);
+      box-shadow: 0 0 10px var(--accent-3); animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+
+    .hero-title { font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.05; margin-bottom: 1.25rem; }
+    .hero-title .accent { color: var(--accent); }
+    .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 540px; margin-bottom: 2rem; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      padding: .85rem 1.75rem; border-radius: 10px;
+      font-family: var(--font-title); font-weight: 600; font-size: .9rem;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      cursor: pointer; border: 1px solid transparent; text-decoration: none;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(241,245,249,.15); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+    .btn-accent { background: var(--accent); color: var(--bg); }
+    .btn-accent:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(34,211,238,.3); }
+
+    /* Hero visual */
+    .hero-visual { position: relative; display: flex; justify-content: center; }
+    .hero-card {
+      position: relative; width: 100%; max-width: 380px; aspect-ratio: 4/5;
+      border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(160deg, var(--surface), var(--bg-soft));
+    }
+    .hero-card img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(11,15,20,.9));
+    }
+    .hero-card-meta {
+      position: absolute; bottom: 1.25rem; left: 1.25rem; right: 1.25rem; z-index: 2;
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .hero-card-meta .name { font-family: var(--font-title); font-weight: 600; font-size: .95rem; }
+    .hero-card-meta .role { font-size: .75rem; color: var(--muted); }
+    .hero-card-meta .status {
+      font-size: .7rem; padding: .25rem .6rem; border-radius: 999px;
+      background: rgba(52,211,153,.15); color: var(--accent-3); border: 1px solid rgba(52,211,153,.3);
     }
 
-    /* ==================== BUTTONS ==================== */
-    .btn-magnetic {
-      position: relative;
-      display: inline-block;
-      padding: 1rem 2.5rem;
-      font-family: var(--font-title);
-      font-weight: 600;
-      border: 2px solid var(--color-cyan);
-      background: transparent;
-      color: var(--color-cyan);
-      overflow: hidden;
-      transition: color 0.3s ease;
-      z-index: 1;
+    .hero-glow {
+      position: absolute; width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(34,211,238,.15), transparent 70%);
+      filter: blur(40px); z-index: -1;
     }
 
-    .btn-magnetic::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
-      transition: left 0.4s ease;
-      z-index: -1;
+    /* ===== STATS ===== */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 3rem; }
+    @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat {
+      padding: 1.5rem; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      transition: border-color .3s, transform .3s;
+    }
+    .stat:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .stat-num { font-family: var(--font-title); font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: .8rem; color: var(--muted); margin-top: .4rem; }
+
+    /* ===== TIMELINE ===== */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2), transparent);
+    }
+    @media (min-width: 768px) {
+      .timeline { padding-left: 0; }
+      .timeline::before { left: 50%; transform: translateX(-50%); }
+    }
+    .tl-item { position: relative; margin-bottom: 2.5rem; opacity: 0; transform: translateY(30px); }
+    .tl-item.visible { opacity: 1; transform: translateY(0); transition: opacity .7s ease, transform .7s ease; }
+    .tl-dot {
+      position: absolute; left: -2rem; top: 1.5rem; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--bg); border: 3px solid var(--accent); z-index: 2;
+      box-shadow: 0 0 0 4px rgba(34,211,238,.15);
+    }
+    @media (min-width: 768px) {
+      .tl-dot { left: 50%; transform: translateX(-50%); }
+      .tl-item { width: 50%; }
+      .tl-item:nth-child(odd) { margin-left: 0; padding-right: 3rem; text-align: right; }
+      .tl-item:nth-child(even) { margin-left: 50%; padding-left: 3rem; }
+      .tl-item:nth-child(odd) .tl-dot { left: auto; right: -8px; transform: none; }
+      .tl-item:nth-child(even) .tl-dot { left: -8px; transform: none; }
+    }
+    .tl-card {
+      padding: 1.75rem; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      transition: border-color .3s, transform .3s;
+    }
+    .tl-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .tl-year { font-size: .75rem; font-weight: 600; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
+    .tl-title { font-size: 1.25rem; font-weight: 700; margin: .5rem 0 .75rem; }
+    .tl-desc { font-size: .9rem; color: var(--muted); }
+
+    /* ===== SKILLS ===== */
+    .skills-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 640px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .skills-grid { grid-template-columns: repeat(4, 1fr); } }
+    .skill-card {
+      padding: 1.75rem; border-radius: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,.3); }
+    .skill-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+      background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.2);
+      margin-bottom: 1rem;
+    }
+    .skill-card h3 { font-size: 1.05rem; margin-bottom: 1rem; }
+    .skill-row { margin-bottom: .9rem; }
+    .skill-row:last-child { margin-bottom: 0; }
+    .skill-row-head { display: flex; justify-content: space-between; font-size: .8rem; margin-bottom: .4rem; }
+    .skill-row-head span:last-child { color: var(--accent); font-weight: 600; }
+    .skill-bar { height: 5px; border-radius: 5px; background: rgba(255,255,255,.06); overflow: hidden; }
+    .skill-fill {
+      height: 100%; width: 0; border-radius: 5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 1.2s cubic-bezier(.65,0,.35,1);
     }
 
-    .btn-magnetic:hover {
-      color: var(--color-bg);
-      border-color: transparent;
-      box-shadow: var(--shadow-neon);
+    /* ===== PROJECTS ===== */
+    .project-featured {
+      border-radius: 24px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr; gap: 0;
+    }
+    @media (min-width: 900px) { .project-featured { grid-template-columns: 1.1fr .9fr; } }
+    .project-content { padding: 2.5rem; }
+    @media (min-width: 900px) { .project-content { padding: 3rem; } }
+    .project-badge {
+      display: inline-block; padding: .3rem .8rem; border-radius: 999px;
+      font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      background: rgba(34,211,238,.12); color: var(--accent); border: 1px solid rgba(34,211,238,.25);
+      margin-bottom: 1.25rem;
+    }
+    .project-title { font-size: 2rem; margin-bottom: 1rem; }
+    .project-desc { color: var(--muted); margin-bottom: 1.5rem; font-size: .95rem; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
+    .tech-tag {
+      padding: .35rem .75rem; border-radius: 8px; font-size: .75rem; font-weight: 500;
+      background: rgba(255,255,255,.04); border: 1px solid var(--border); color: var(--muted);
+    }
+    .project-visual {
+      position: relative; min-height: 280px;
+      background: linear-gradient(135deg, rgba(34,211,238,.1), rgba(129,140,248,.1));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .project-visual img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; opacity: .5; }
+    .project-visual .visual-icon {
+      position: relative; z-index: 2; font-size: 4rem;
+      filter: drop-shadow(0 10px 30px rgba(34,211,238,.4));
     }
 
-    .btn-magnetic:hover::before {
-      left: 0;
+    /* ===== STAGE CEET ===== */
+    .ceet-card {
+      border-radius: 24px; padding: 2.5rem;
+      background: var(--surface); border: 1px solid var(--border);
     }
-
-    .btn-primary {
-      background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
-      border: none;
-      color: var(--color-bg);
+    .ceet-head { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-bottom: 2rem; }
+    .ceet-logo {
+      width: 64px; height: 64px; border-radius: 16px; object-fit: cover;
+      border: 1px solid var(--border); background: var(--bg);
     }
-
-    /* ==================== ANIMATIONS ==================== */
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
+    .ceet-head h3 { font-size: 1.5rem; }
+    .ceet-head p { color: var(--muted); font-size: .9rem; }
+    .ceet-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .ceet-grid { grid-template-columns: 1fr 1fr; } }
+    .ceet-col h4 { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.25rem; }
+    .ceet-list { list-style: none; display: flex; flex-direction: column; gap: .9rem; }
+    .ceet-list li {
+      display: flex; gap: .75rem; font-size: .9rem; color: var(--muted);
+      opacity: 0; transform: translateX(-20px);
     }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-20px); }
+    .ceet-list li.visible { opacity: 1; transform: translateX(0); transition: opacity .5s ease, transform .5s ease; }
+    .ceet-list li::before { content: '→'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .ceet-tags { display: flex; flex-direction: column; gap: .75rem; }
+    .ceet-tag {
+      padding: 1rem 1.25rem; border-radius: 12px;
+      background: rgba(255,255,255,.03); border: 1px solid var(--border);
     }
+    .ceet-tag .label { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+    .ceet-tag .value { font-family: var(--font-title); font-weight: 600; font-size: .95rem; margin-top: .2rem; }
 
-    @keyframes glitch {
-      0% { transform: translate(0); }
-      20% { transform: translate(-2px, 2px); }
-      40% { transform: translate(-2px, -2px); }
-      60% { transform: translate(2px, 2px); }
-      80% { transform: translate(2px, -2px); }
-      100% { transform: translate(0); }
+    /* ===== CONTACT ===== */
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+    .contact-card {
+      padding: 2rem; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border);
     }
-
-    .float-animation {
-      animation: float 6s ease-in-out infinite;
+    .contact-card h3 { font-size: 1.25rem; margin-bottom: 1.5rem; }
+    .form-field { margin-bottom: 1.25rem; }
+    .form-field label { display: block; font-size: .8rem; color: var(--muted); margin-bottom: .5rem; }
+    .form-field input, .form-field textarea {
+      width: 100%; padding: .85rem 1rem; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      font-family: var(--font-body); font-size: .9rem;
+      transition: border-color .2s, box-shadow .2s;
     }
-
-    /* ==================== TIMELINE ==================== */
-    .timeline-line {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: linear-gradient(180deg, transparent, var(--color-cyan), var(--color-violet), transparent);
-      transform: translateX(-50%);
+    .form-field input:focus, .form-field textarea:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(34,211,238,.12);
     }
+    .form-field input.error, .form-field textarea.error { border-color: #F87171; }
+    .form-error { font-size: .75rem; color: #F87171; margin-top: .35rem; display: none; }
+    .form-error.show { display: block; }
 
-    .timeline-item {
-      position: relative;
-      opacity: 0;
+    .contact-links { display: flex; flex-direction: column; gap: .75rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem;
+      border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--border);
+      transition: border-color .2s, transform .2s; text-decoration: none; color: inherit;
     }
-
-    .timeline-dot {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 20px;
-      height: 20px;
-      background: var(--color-cyan);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0 20px var(--color-cyan);
-      z-index: 2;
+    .contact-link:hover { border-color: var(--accent); transform: translateX(4px); }
+    .contact-link .icon {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+      background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.2);
     }
+    .contact-link .meta .label { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+    .contact-link .meta .value { font-weight: 600; font-size: .9rem; }
 
-    /* ==================== PROGRESS BARS ==================== */
-    .progress-bar {
-      height: 6px;
-      background: var(--color-gray);
-      border-radius: 10px;
-      overflow: hidden;
-      position: relative;
+    .social-row { display: flex; gap: .75rem; margin-top: 1.5rem; }
+    .social-btn {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.03); border: 1px solid var(--border);
+      color: var(--muted); transition: all .2s;
     }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
 
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
-      width: 0%;
-      border-radius: 10px;
-      box-shadow: var(--shadow-neon);
-      transition: width 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+    /* ===== FOOTER ===== */
+    footer { padding: 3rem 0; border-top: 1px solid var(--border); }
+    .footer-inner {
+      display: flex; flex-direction: column; gap: 1rem;
+      align-items: center; justify-content: space-between; text-align: center;
     }
+    @media (min-width: 768px) { .footer-inner { flex-direction: row; text-align: left; } }
+    .footer-brand { font-family: var(--font-title); font-weight: 700; font-size: 1.05rem; }
+    .footer-text { font-size: .8rem; color: var(--muted); }
 
-    /* ==================== CAROUSEL 3D ==================== */
-    .carousel-3d {
-      perspective: 1000px;
-      transform-style: preserve-3d;
-    }
+    /* ===== REVEAL UTILITY ===== */
+    .reveal { opacity: 0; transform: translateY(24px); }
+    .reveal.visible { opacity: 1; transform: translateY(0); transition: opacity .7s ease, transform .7s ease; }
 
-    /* ==================== FORMS ==================== */
-    .form-input {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      color: var(--color-white);
-      padding: 1rem;
-      width: 100%;
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
-    }
-
-    .form-input:focus {
-      outline: none;
-      border-color: var(--color-cyan);
-      box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
-    }
-
-    .form-input.error {
-      border-color: #ff3366;
-      animation: glitch 0.3s ease;
-    }
-
-    /* ==================== SOCIAL ICONS GLITCH ==================== */
-    .social-icon:hover {
-      animation: glitch 0.3s ease infinite;
-      color: var(--color-cyan);
-    }
-
-    /* ==================== UTILITY ==================== */
-    .gradient-text {
-      background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .spline-container {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 400px;
-    }
-
-    .spline-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 1rem;
-    }
-
-    /* ==================== RESPONSIVE ==================== */
-    @media (max-width: 768px) {
-      html {
-        scroll-snap-type: none;
-      }
-      
-      section {
-        min-height: auto;
-        padding: 4rem 1rem;
-      }
-
-      .cursor, .cursor-follower {
-        display: none;
-      }
-
-      body {
-        cursor: auto;
-      }
-
-      .spline-container canvas {
-        display: none !important;
-      }
-
-      .spline-fallback {
-        display: block;
-      }
-
-      .timeline-line {
-        left: 20px;
-      }
-
-      .timeline-dot {
-        left: 20px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .loader-text {
-        font-size: 1rem;
-      }
-
-      .loader-bar {
-        width: 200px;
-      }
+    /* ===== REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <!-- ==================== LOADER ==================== -->
+
+  <!-- LOADER -->
   <div id="loader">
-    <div class="loader-text">loading EMILE_AG.exe...</div>
-    <div class="loader-bar">
-      <div class="loader-progress"></div>
-    </div>
+    <div class="loader-ring"></div>
+    <div class="loader-label">Chargement du portfolio</div>
   </div>
 
-  <!-- ==================== CUSTOM CURSOR ==================== -->
-  <div class="cursor"></div>
-  <div class="cursor-follower"></div>
-
-  <!-- ==================== NAVIGATION ==================== -->
-  <nav class="py-4 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto flex justify-between items-center">
-      <a href="#hero" class="text-2xl font-bold gradient-text">EMILE_AG</a>
-      
-      <!-- Desktop Menu -->
-      <ul class="hidden md:flex gap-8 items-center">
-        <li><a href="#hero" class="nav-link text-sm">Accueil</a></li>
-        <li><a href="#parcours" class="nav-link text-sm">Parcours</a></li>
-        <li><a href="#competences" class="nav-link text-sm">Compétences</a></li>
-        <li><a href="#projets" class="nav-link text-sm">Projets</a></li>
-        <li><a href="#stage" class="nav-link text-sm">Stage CEET</a></li>
-        <li><a href="#contact" class="nav-link text-sm">Contact</a></li>
-      </ul>
-
-      <!-- Mobile Burger -->
-      <button id="burger" class="md:hidden flex flex-col gap-1.5">
-        <span class="w-6 h-0.5 bg-white transition-all"></span>
-        <span class="w-6 h-0.5 bg-white transition-all"></span>
-        <span class="w-6 h-0.5 bg-white transition-all"></span>
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="logo"><span class="logo-dot"></span>EMILE<span style="color:var(--accent)">.AG</span></a>
+      <div class="nav-links">
+        <a href="#hero" class="nav-link active">Accueil</a>
+        <a href="#parcours" class="nav-link">Parcours</a>
+        <a href="#competences" class="nav-link">Compétences</a>
+        <a href="#projets" class="nav-link">Projets</a>
+        <a href="#stage" class="nav-link">Stage CEET</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <a href="#contact" class="nav-cta">Me contacter</a>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
       </button>
     </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
-      <ul class="flex flex-col gap-4">
-        <li><a href="#hero" class="nav-link block py-2">Accueil</a></li>
-        <li><a href="#parcours" class="nav-link block py-2">Parcours</a></li>
-        <li><a href="#competences" class="nav-link block py-2">Compétences</a></li>
-        <li><a href="#projets" class="nav-link block py-2">Projets</a></li>
-        <li><a href="#stage" class="nav-link block py-2">Stage CEET</a></li>
-        <li><a href="#contact" class="nav-link block py-2">Contact</a></li>
-      </ul>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#hero">Accueil</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#stage">Stage CEET</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 
-  <!-- ==================== HERO SECTION ==================== -->
-  <section id="hero" class="min-h-screen flex items-center">
-    <div class="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center px-4">
-      <!-- Photo Left -->
-      <div class="order-2 md:order-1 flex justify-center">
-        <div class="relative">
-          <div class="absolute inset-0 bg-gradient-to-br from-cyan-500 to-violet-600 rounded-3xl blur-3xl opacity-30"></div>
-          <img 
-            src="https://emileag228.github.io/emileag-portfolio/about.jpg" 
-            alt="AGBABLI Yawo Emile - EMILE AG" 
-            loading="lazy"
-            class="relative rounded-3xl w-full max-w-md glass float-animation"
-          >
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="pulse"></span>
+            Systèmes Réseau · Développement · Électrotechnique
+          </div>
+          <h1 class="hero-title">
+            AGBABLI<br>
+            <span class="accent">Yawo Emile</span>
+          </h1>
+          <p class="hero-sub">
+            Alias <strong style="color:var(--text)">EMILE AG</strong> — Étudiant en 3e année Systèmes Réseau Informatique à ESGIS.
+            Passionné par l'infrastructure réseau, le développement full-stack et l'électrotechnique. Basé à Tsévié, Togo.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Me contacter</a>
+            <a href="#projets" class="btn btn-ghost">Voir mes projets</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-glow"></div>
+          <div class="hero-card">
+            <img src="https://emileag228.github.io/emileag-portfolio/about.jpg" alt="AGBABLI Yawo Emile — EMILE AG" loading="lazy">
+            <div class="hero-card-meta">
+              <div>
+                <div class="name">AGBABLI Yawo Emile</div>
+                <div class="role">SysAdmin · Dev · Électrotechnicien</div>
+              </div>
+              <span class="status">Disponible</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Bio Right -->
-      <div class="order-1 md:order-2 space-y-6">
-        <div class="inline-block px-4 py-2 glass rounded-full text-xs text-cyan-400 mb-4">
-          Systèmes Réseau | Dev | Électrotechnique
+      <div class="stats-grid">
+        <div class="stat reveal">
+          <div class="stat-num">3<sup style="font-size:1rem">e</sup></div>
+          <div class="stat-label">Année Systèmes Réseau</div>
         </div>
-        <h1 class="text-5xl md:text-7xl font-bold leading-tight">
-          <span class="block">AGBABLI</span>
-          <span class="gradient-text">Yawo Emile</span>
-        </h1>
-        <p class="text-xl text-gray-300">
-          Alias <span class="text-cyan-400 font-semibold">EMILE AG</span>
-        </p>
-        <p class="text-gray-400 leading-relaxed max-w-xl">
-          Étudiant en 3e année Systèmes Réseau Informatique à ESGIS. Passionné par l'infrastructure réseau, le développement full-stack et l'électrotechnique. Basé à Tsévié, Togo.
-        </p>
-        <div class="flex flex-wrap gap-4 pt-4">
-          <a href="#contact" class="btn-magnetic btn-primary rounded-lg">Me Contacter</a>
-          <a href="#projets" class="btn-magnetic rounded-lg">Voir Projets</a>
+        <div class="stat reveal">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Projet phare — AmiBa Chat</div>
         </div>
-      </div>
-
-      <!-- Spline Robot Hero -->
-      <div class="absolute bottom-0 right-0 w-full md:w-1/2 h-96 md:h-full opacity-50 md:opacity-100 pointer-events-none md:pointer-events-auto">
-        <div class="spline-container" id="spline-hero">
-          <img 
-            src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=600&auto=format&fit=crop" 
-            alt="Robot Assistant" 
-            class="spline-fallback"
-            loading="lazy"
-          >
-          <!-- TODO: Replace SPLINE_URL_ROBOT_HERO with actual Spline scene URL -->
-          <!-- Example: https://prod.spline.design/XXXXXXXX/scene.splinecode -->
+        <div class="stat reveal">
+          <div class="stat-num">2025</div>
+          <div class="stat-label">Stage CEET</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Domaines de compétences</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== PARCOURS SECTION ==================== -->
-  <section id="parcours" class="relative">
-    <div class="max-w-7xl mx-auto px-4">
-      <h2 class="text-4xl md:text-6xl font-bold text-center mb-20">
-        Mon <span class="gradient-text">Parcours</span>
-      </h2>
+  <!-- PARCOURS -->
+  <section id="parcours" style="background:var(--bg-soft)">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag">Parcours</div>
+        <h2 class="section-title">Mon <span class="muted">parcours</span></h2>
+      </div>
 
-      <div class="relative">
-        <div class="timeline-line"></div>
-
-        <!-- Timeline Item 2023 -->
-        <div class="timeline-item mb-24" data-year="2023">
-          <div class="timeline-dot"></div>
-          <div class="md:grid md:grid-cols-2 gap-8 items-center">
-            <div class="md:text-right glass p-8 rounded-2xl mb-4 md:mb-0 md:mr-8">
-              <span class="text-cyan-400 font-bold text-xl">2023</span>
-              <h3 class="text-2xl font-bold mt-2 mb-4">BAC F3 + BT Électrotechnique</h3>
-              <p class="text-gray-400 mb-4">Obtention du Baccalauréat série F3 et du Brevet de Technicien en Électrotechnique. Bases solides en électricité industrielle et automatisme.</p>
-              <img 
-                src="https://formation-industries-eure-seine-estuaire.fr/sites/default/files/styles/hd/public/2024-06/Electrotechnique.jpg?itok=q35h9rLm" 
-                alt="Diplôme Électrotechnique" 
-                loading="lazy"
-                class="rounded-lg w-full h-48 object-cover mt-4"
-              >
-            </div>
-            <div class="hidden md:block"></div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2023</div>
+            <h3 class="tl-title">BAC F3 + BT Électrotechnique</h3>
+            <p class="tl-desc">Obtention du Baccalauréat série F3 et du Brevet de Technicien en Électrotechnique. Bases solides en électricité industrielle et automatisme.</p>
           </div>
         </div>
 
-        <!-- Timeline Item ESGIS -->
-        <div class="timeline-item mb-24" data-year="2024">
-          <div class="timeline-dot"></div>
-          <div class="md:grid md:grid-cols-2 gap-8 items-center">
-            <div class="hidden md:block"></div>
-            <div class="glass p-8 rounded-2xl md:ml-8">
-              <span class="text-violet-400 font-bold text-xl">2023 - 2026</span>
-              <h3 class="text-2xl font-bold mt-2 mb-4">ESGIS - 3e année Systèmes Réseau</h3>
-              <p class="text-gray-400 mb-4">Formation en Systèmes Réseau Informatique. Administration Windows/Linux, Cisco, virtualisation, sécurité réseau, cloud computing.</p>
-              <img 
-                src="https://www.synomega.com/wp-content/uploads/2021/05/synomega-infogerance-informatique-ile-de-france-Attention-obsolescence-systeme-information-prestataire-informatique-reseau-informatique-entreprise-votre-prestataire-informatique-ART.jpg" 
-                alt="ESGIS Campus" 
-                loading="lazy"
-                class="rounded-lg w-full h-48 object-cover mt-4"
-              >
-            </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2023 — 2026</div>
+            <h3 class="tl-title">ESGIS — 3e année Systèmes Réseau</h3>
+            <p class="tl-desc">Formation en Systèmes Réseau Informatique. Administration Windows/Linux, Cisco, virtualisation, sécurité réseau, cloud computing.</p>
           </div>
         </div>
 
-        <!-- Timeline Item CEET -->
-        <div class="timeline-item" data-year="2025">
-          <div class="timeline-dot"></div>
-          <div class="md:grid md:grid-cols-2 gap-8 items-center">
-            <div class="md:text-right glass p-8 rounded-2xl mb-4 md:mb-0 md:mr-8">
-              <span class="text-cyan-400 font-bold text-xl">2025</span>
-              <h3 class="text-2xl font-bold mt-2 mb-4">Stage CEET - Compagnie Énergie</h3>
-              <p class="text-gray-400 mb-4">Stage professionnel à la Compagnie Énergie Électrique du Togo. Maintenance équipements réseaux industriels, supervision SCADA, intervention postes HT/BT.</p>
-              <img 
-                src="https://www.togofirst.com/media/k2/items/cache/4aa75c7cc60ea0485383f8ca4faf393c_L.jpg" 
-                alt="Infrastructure Électrique CEET" 
-                loading="lazy"
-                class="rounded-lg w-full h-48 object-cover mt-4"
-              >
-            </div>
-            <div class="hidden md:block"></div>
-          </div>
-        </div>
-
-        <!-- Spline Drone -->
-        <div class="absolute right-0 top-1/2 transform -translate-y-1/2 w-64 h-64 opacity-30 pointer-events-none">
-          <div class="spline-container" id="spline-timeline">
-            <img 
-              src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?q=80&w=400&auto=format&fit=crop" 
-              alt="Drone Scanner" 
-              class="spline-fallback"
-              loading="lazy"
-            >
-            <!-- TODO: Replace SPLINE_URL_ROBOT_TIMELINE with actual Spline scene URL -->
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-year">2025</div>
+            <h3 class="tl-title">Stage CEET — Compagnie Énergie</h3>
+            <p class="tl-desc">Stage professionnel à la Compagnie Énergie Électrique du Togo. Maintenance équipements réseaux industriels, supervision SCADA, intervention postes HT/BT.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== COMPÉTENCES SECTION ==================== -->
+  <!-- COMPÉTENCES -->
   <section id="competences">
-    <div class="max-w-7xl mx-auto px-4">
-      <h2 class="text-4xl md:text-6xl font-bold text-center mb-20">
-        Mes <span class="gradient-text">Compétences</span>
-      </h2>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Card Réseau -->
-        <div class="skill-card glass p-6 rounded-2xl" data-skill="reseau">
-          <div class="w-16 h-16 mb-4 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-3xl">
-            🌐
-          </div>
-          <h3 class="text-xl font-bold mb-4">Réseau</h3>
-          <img 
-            src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=400&auto=format&fit=crop" 
-            alt="Infrastructure Réseau" 
-            loading="lazy"
-            class="rounded-lg w-full h-32 object-cover mb-4"
-          >
-          <div class="space-y-3">
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Cisco CCNA</span>
-                <span>85%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" data-progress="85"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>TCP/IP</span>
-                <span>90%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" data-progress="90"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card SysAdmin -->
-        <div class="skill-card glass p-6 rounded-2xl" data-skill="sysadmin">
-          <div class="w-16 h-16 mb-4 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-3xl">
-            🖥️
-          </div>
-          <h3 class="text-xl font-bold mb-4">SysAdmin</h3>
-          <img 
-            src="https://images.unsplash.com/photo-1551033406-611cf9a28f67?q=80&w=400&auto=format&fit=crop" 
-            alt="Administration Système" 
-            loading="lazy"
-            class="rounded-lg w-full h-32 object-cover mb-4"
-          >
-          <div class="space-y-3">
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Windows Server</span>
-                <span>80%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" data-progress="80"></div>
-              </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Linux</span>
-                <span>75%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" data-progress="75"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card Dev -->
-        <div class="skill-card glass p-6 rounded-2xl" data-skill="dev">
-          <div class="w-16 h-16 mb-4 rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center text-3xl">
-            💻
-          </div>
-          <h3 class="text-xl font-bold mb-4">Développement</h3>
-          <img 
-            src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=400&auto=format&fit=crop" 
-            alt="Développement" 
-            loading="lazy"
-            class="rounded-lg w-full h-32 object-cover mb-4"
-          >
-          <div class="space-y-3">
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>JavaScript</span>
-                <span>85%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" data-progress="85"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Python</span>
-                <span>70%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" data-progress="70"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card Électrotech -->
-        <div class="skill-card glass p-6 rounded-2xl" data-skill="electrotech">
-          <div class="w-16 h-16 mb-4 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-600 flex items-center justify-center text-3xl">
-            ⚡
-          </div>
-          <h3 class="text-xl font-bold mb-4">Électrotechnique</h3>
-          <img 
-            src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=400&auto=format&fit=crop" 
-            alt="Électrotechnique" 
-            loading="lazy"
-            class="rounded-lg w-full h-32 object-cover mb-4"
-          >
-          <div class="space-y-3">
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>HT/BT</span>
-                <span>80%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" data-progress="80"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span>Automatisme</span>
-                <span>75%</span>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" data-progress="75"></div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag">Compétences</div>
+        <h2 class="section-title">Mes <span class="muted">compétences</span></h2>
       </div>
 
-      <!-- Spline Robotic Arm -->
-      <div class="mt-12 mx-auto w-full max-w-md h-64 opacity-50">
-        <div class="spline-container" id="spline-skills">
-          <img 
-            src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?q=80&w=500&auto=format&fit=crop" 
-            alt="Bras Robotique" 
-            class="spline-fallback"
-            loading="lazy"
-          >
-          <!-- TODO: Replace SPLINE_URL_ROBOT_SKILLS with actual Spline scene URL -->
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== PROJETS SECTION ==================== -->
-  <section id="projets">
-    <div class="max-w-7xl mx-auto px-4">
-      <h2 class="text-4xl md:text-6xl font-bold text-center mb-20">
-        Mes <span class="gradient-text">Projets</span>
-      </h2>
-
-      <!-- AmiBa Chat Focus -->
-      <div class="glass p-8 md:p-12 rounded-3xl">
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <div class="inline-block px-4 py-2 bg-gradient-to-r from-cyan-500 to-violet-600 rounded-full text-xs font-bold mb-4">
-              PROJET PHARE
-            </div>
-            <h3 class="text-4xl font-bold mb-4 gradient-text">AmiBa Chat</h3>
-            <p class="text-gray-400 mb-6 leading-relaxed">
-              Application de messagerie instantanée temps réel développée en full-stack. Interface moderne, authentification sécurisée, chat 1-to-1 et groupes, notifications push, partage de fichiers, appels vocaux/vidéo intégrés.
-            </p>
-            
-            <div class="mb-6">
-              <h4 class="font-bold mb-3 text-cyan-400">Stack Technique:</h4>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 glass rounded-full text-xs">React</span>
-                <span class="px-3 py-1 glass rounded-full text-xs">Node.js</span>
-                <span class="px-3 py-1 glass rounded-full text-xs">Socket.io</span>
-                <span class="px-3 py-1 glass rounded-full text-xs">MongoDB</span>
-                <span class="px-3 py-1 glass rounded-full text-xs">WebRTC</span>
-                <span class="px-3 py-1 glass rounded-full text-xs">Tailwind</span>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-4">
-              <a href="https://github.com/emileag/amiba-chat" target="_blank" class="btn-magnetic rounded-lg flex items-center gap-2">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub
-              </a>
-              <a href="#" class="btn-magnetic btn-primary rounded-lg">Live Demo</a>
-            </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon">🌐</div>
+          <h3>Réseau</h3>
+          <div class="skill-row">
+            <div class="skill-row-head"><span>Cisco CCNA</span><span>85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
           </div>
-
-          <div class="relative">
-            <div class="absolute inset-0 bg-gradient-to-br from-cyan-500 to-violet-600 rounded-2xl blur-2xl opacity-30"></div>
-            <img 
-              src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?q=80&w=600&auto=format&fit=crop" 
-              alt="AmiBa Chat Mockup" 
-              loading="lazy"
-              class="relative rounded-2xl w-full carousel-3d"
-            >
+          <div class="skill-row">
+            <div class="skill-row-head"><span>TCP/IP</span><span>90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
           </div>
         </div>
 
-        <!-- Spline Coder Robot -->
-        <div class="mt-12 mx-auto w-full max-w-sm h-64 opacity-60">
-          <div class="spline-container" id="spline-project">
-            <img 
-              src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=500&auto=format&fit=crop" 
-              alt="Robot Codeur" 
-              class="spline-fallback"
-              loading="lazy"
-            >
-            <!-- TODO: Replace SPLINE_URL_ROBOT_PROJECT with actual Spline scene URL -->
+        <div class="skill-card reveal">
+          <div class="skill-icon">🖥️</div>
+          <h3>SysAdmin</h3>
+          <div class="skill-row">
+            <div class="skill-row-head"><span>Windows Server</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-head"><span>Linux</span><span>75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">💻</div>
+          <h3>Développement</h3>
+          <div class="skill-row">
+            <div class="skill-row-head"><span>JavaScript</span><span>85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-head"><span>Python</span><span>70%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon">⚡</div>
+          <h3>Électrotechnique</h3>
+          <div class="skill-row">
+            <div class="skill-row-head"><span>HT/BT</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-head"><span>Automatisme</span><span>75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== STAGE CEET SECTION ==================== -->
+  <!-- PROJETS -->
+  <section id="projets" style="background:var(--bg-soft)">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag">Projets</div>
+        <h2 class="section-title">Mes <span class="muted">projets</span></h2>
+      </div>
+
+      <div class="project-featured reveal">
+        <div class="project-content">
+          <span class="project-badge">Projet phare</span>
+          <h3 class="project-title">AmiBa Chat</h3>
+          <p class="project-desc">
+            Application de messagerie instantanée temps réel développée en full-stack. Interface moderne, authentification sécurisée, chat 1-to-1 et groupes, notifications push, partage de fichiers, appels vocaux/vidéo intégrés.
+          </p>
+          <div class="tech-tags">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Socket.io</span>
+            <span class="tech-tag">MongoDB</span>
+            <span class="tech-tag">WebRTC</span>
+            <span class="tech-tag">Tailwind</span>
+          </div>
+          <div class="hero-actions">
+            <a href="https://github.com/emileag/amiba-chat" target="_blank" rel="noopener" class="btn btn-primary">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="#" class="btn btn-ghost">Live Demo</a>
+          </div>
+        </div>
+        <div class="project-visual">
+          <img src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?q=80&w=800&auto=format&fit=crop" alt="AmiBa Chat" loading="lazy">
+          <div class="visual-icon">💬</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE CEET -->
   <section id="stage">
-    <div class="max-w-7xl mx-auto px-4">
-      <h2 class="text-4xl md:text-6xl font-bold text-center mb-12">
-        Stage <span class="gradient-text">CEET</span>
-      </h2>
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag">Expérience</div>
+        <h2 class="section-title">Stage <span class="muted">CEET</span></h2>
+      </div>
 
-      <div class="glass p-8 md:p-12 rounded-3xl mb-12">
-        <div class="flex flex-col md:flex-row items-center gap-8 mb-8">
-          <img 
-            src="https://services.ceet.tg/assets/img/ceet_logo1.png" 
-            alt="Logo CEET" 
-            loading="lazy"
-            class="w-32 h-32 object-cover rounded-2xl"
-          >
+      <div class="ceet-card reveal">
+        <div class="ceet-head">
+          <img src="https://services.ceet.tg/assets/img/ceet_logo1.png" alt="Logo CEET" class="ceet-logo" loading="lazy">
           <div>
-            <h3 class="text-3xl font-bold mb-2">Compagnie Énergie Électrique du Togo</h3>
-            <p class="text-gray-400">Stage Professionnel - Département Réseau & Maintenance</p>
+            <h3>Compagnie Énergie Électrique du Togo</h3>
+            <p>Stage Professionnel — Département Réseau & Maintenance</p>
           </div>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-8">
-          <div>
-            <h4 class="text-xl font-bold mb-4 text-cyan-400">Missions Réalisées</h4>
-            <ul class="space-y-3">
-              <li class="ceet-bullet flex items-start gap-3 opacity-0">
-                <span class="text-violet-400 mt-1">▹</span>
-                <span class="text-gray-300">Maintenance préventive et corrective des équipements réseau industriels</span>
-              </li>
-              <li class="ceet-bullet flex items-start gap-3 opacity-0">
-                <span class="text-violet-400 mt-1">▹</span>
-                <span class="text-gray-300">Configuration et supervision des systèmes SCADA pour postes HT/BT</span>
-              </li>
-              <li class="ceet-bullet flex items-start gap-3 opacity-0">
-                <span class="text-violet-400 mt-1">▹</span>
-                <span class="text-gray-300">Intervention sur fibres optiques et équipements de transmission</span>
-              </li>
-              <li class="ceet-bullet flex items-start gap-3 opacity-0">
-                <span class="text-violet-400 mt-1">▹</span>
-                <span class="text-gray-300">Diagnostic pannes réseau et mise en place solutions de redondance</span>
-              </li>
-              <li class="ceet-bullet flex items-start gap-3 opacity-0">
-                <span class="text-violet-400 mt-1">▹</span>
-                <span class="text-gray-300">Documentation technique et procédures d'intervention</span>
-              </li>
+        <div class="ceet-grid">
+          <div class="ceet-col">
+            <h4>Missions réalisées</h4>
+            <ul class="ceet-list">
+              <li>Maintenance préventive et corrective des équipements réseau industriels</li>
+              <li>Configuration et supervision des systèmes SCADA pour postes HT/BT</li>
+              <li>Intervention sur fibres optiques et équipements de transmission</li>
+              <li>Diagnostic pannes réseau et mise en place solutions de redondance</li>
+              <li>Documentation technique et procédures d'intervention</li>
             </ul>
           </div>
 
-          <div>
-            <h4 class="text-xl font-bold mb-4 text-cyan-400">Compétences Acquises</h4>
-            <div class="space-y-4">
-              <div class="glass p-4 rounded-lg">
-                <div class="text-sm text-gray-400 mb-1">Réseaux Industriels</div>
-                <div class="text-lg font-bold">SCADA, Modbus, DNP3</div>
+          <div class="ceet-col">
+            <h4>Compétences acquises</h4>
+            <div class="ceet-tags">
+              <div class="ceet-tag">
+                <div class="label">Réseaux industriels</div>
+                <div class="value">SCADA, Modbus, DNP3</div>
               </div>
-              <div class="glass p-4 rounded-lg">
-                <div class="text-sm text-gray-400 mb-1">Infrastructure</div>
-                <div class="text-lg font-bold">Fibre Optique, Switches L3</div>
+              <div class="ceet-tag">
+                <div class="label">Infrastructure</div>
+                <div class="value">Fibre Optique, Switches L3</div>
               </div>
-              <div class="glass p-4 rounded-lg">
-                <div class="text-sm text-gray-400 mb-1">Sécurité</div>
-                <div class="text-lg font-bold">NACL, VLAN, Firewall</div>
+              <div class="ceet-tag">
+                <div class="label">Sécurité</div>
+                <div class="value">NACL, VLAN, Firewall</div>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Spline Electrician Robot -->
-      <div class="mx-auto w-full max-w-lg h-80 opacity-70">
-        <div class="spline-container" id="spline-ceet">
-          <img 
-            src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=500&auto=format&fit=crop" 
-            alt="Robot Électricien" 
-            class="spline-fallback"
-            loading="lazy"
-          >
-          <!-- TODO: Replace SPLINE_URL_ROBOT_CEET with actual Spline scene URL -->
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- ==================== CONTACT SECTION ==================== -->
-  <section id="contact">
-    <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-4xl md:text-6xl font-bold text-center mb-12">
-        Me <span class="gradient-text">Contacter</span>
-      </h2>
+  <!-- CONTACT -->
+  <section id="contact" style="background:var(--bg-soft)">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag">Contact</div>
+        <h2 class="section-title">Me <span class="muted">contacter</span></h2>
+      </div>
 
-      <div class="grid md:grid-cols-2 gap-12">
-        <!-- Form -->
-        <div class="glass p-8 rounded-3xl">
-          <h3 class="text-2xl font-bold mb-6">Envoyez un message</h3>
-          <form id="contact-form" class="space-y-6">
-            <div>
-              <input 
-                type="text" 
-                id="name" 
-                name="name" 
-                placeholder="Votre nom" 
-                class="form-input rounded-lg"
-                required
-              >
-              <span class="text-xs text-red-400 hidden" id="name-error">Nom requis</span>
+      <div class="contact-grid">
+        <!-- FORM -->
+        <div class="contact-card reveal">
+          <h3>Envoyez un message</h3>
+          <form id="contact-form" novalidate>
+            <div class="form-field">
+              <label for="name">Nom complet</label>
+              <input type="text" id="name" name="name" placeholder="Votre nom" required>
+              <div class="form-error" id="name-error">Veuillez entrer votre nom.</div>
             </div>
-            <div>
-              <input 
-                type="email" 
-                id="email" 
-                name="email" 
-                placeholder="Votre email" 
-                class="form-input rounded-lg"
-                required
-              >
-              <span class="text-xs text-red-400 hidden" id="email-error">Email valide requis</span>
+            <div class="form-field">
+              <label for="email">Adresse email</label>
+              <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
+              <div class="form-error" id="email-error">Veuillez entrer une adresse email valide.</div>
             </div>
-            <div>
-              <textarea 
-                id="message" 
-                name="message" 
-                rows="5" 
-                placeholder="Votre message" 
-                class="form-input rounded-lg resize-none"
-                required
-              ></textarea>
-              <span class="text-xs text-red-400 hidden" id="message-error">Message requis</span>
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Votre message..." required></textarea>
+              <div class="form-error" id="message-error">Veuillez écrire un message.</div>
             </div>
-            <button type="submit" class="btn-magnetic btn-primary rounded-lg w-full">
-              Envoyer le message
-            </button>
+            <button type="submit" class="btn btn-accent" style="width:100%">Envoyer le message</button>
           </form>
         </div>
 
-        <!-- Info -->
-        <div class="space-y-6">
-          <div class="glass p-8 rounded-3xl">
-            <h3 class="text-2xl font-bold mb-6">Informations Directes</h3>
-            
-            <div class="space-y-4">
-              <a href="mailto:emileagbabli7@gmail.com" class="flex items-center gap-4 glass p-4 rounded-xl hover:border-cyan-400 transition-all">
-                <div class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center">
-                  ✉️
-                </div>
-                <div>
-                  <div class="text-xs text-gray-400">Email</div>
-                  <div class="font-semibold">emileagbabli7@gmail.com</div>
-                </div>
-              </a>
-
-              <a href="tel:+22893896972" class="flex items-center gap-4 glass p-4 rounded-xl hover:border-cyan-400 transition-all">
-                <div class="w-12 h-12 bg-gradient-to-br from-violet-500 to-purple-600 rounded-lg flex items-center justify-center">
-                  📱
-                </div>
-                <div>
-                  <div class="text-xs text-gray-400">Téléphone</div>
-                  <div class="font-semibold">93 89 69 72 / 98 95 93 23</div>
-                </div>
-              </a>
-
-              <div class="flex items-center gap-4 glass p-4 rounded-xl">
-                <div class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-violet-600 rounded-lg flex items-center justify-center">
-                  📍
-                </div>
-                <div>
-                  <div class="text-xs text-gray-400">Localisation</div>
-                  <div class="font-semibold">Tsévié, Togo</div>
-                </div>
+        <!-- INFOS -->
+        <div class="contact-card reveal">
+          <h3>Informations directes</h3>
+          <div class="contact-links">
+            <a href="mailto:emileagbabli7@gmail.com" class="contact-link">
+              <div class="icon">✉️</div>
+              <div class="meta">
+                <div class="label">Email</div>
+                <div class="value">emileagbabli7@gmail.com</div>
+              </div>
+            </a>
+            <a href="tel:+22893896972" class="contact-link">
+              <div class="icon">📱</div>
+              <div class="meta">
+                <div class="label">Téléphone</div>
+                <div class="value">93 89 69 72 / 98 95 93 23</div>
+              </div>
+            </a>
+            <div class="contact-link" style="cursor:default">
+              <div class="icon">📍</div>
+              <div class="meta">
+                <div class="label">Localisation</div>
+                <div class="value">Tsévié, Togo</div>
               </div>
             </div>
           </div>
 
-          <!-- Social Icons -->
-          <div class="glass p-8 rounded-3xl">
-            <h3 class="text-xl font-bold mb-4">Réseaux Sociaux</h3>
-            <div class="flex gap-4">
-              <a href="#" class="social-icon w-12 h-12 glass rounded-lg flex items-center justify-center">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              </a>
-              <a href="#" class="social-icon w-12 h-12 glass rounded-lg flex items-center justify-center">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              </a>
-              <a href="#" class="social-icon w-12 h-12 glass rounded-lg flex items-center justify-center">
-                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
-              </a>
-            </div>
+          <div class="social-row">
+            <a href="#" class="social-btn" aria-label="GitHub">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Twitter">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+            </a>
           </div>
-        </div>
-      </div>
-
-      <!-- Spline Messenger Robot -->
-      <div class="mt-12 mx-auto w-full max-w-md h-64 opacity-60">
-        <div class="spline-container" id="spline-contact">
-          <img 
-            src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?q=80&w=500&auto=format&fit=crop" 
-            alt="Robot Messager" 
-            class="spline-fallback"
-            loading="lazy"
-          >
-          <!-- TODO: Replace SPLINE_URL_ROBOT_CONTACT with actual Spline scene URL -->
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="py-8 border-t border-gray-800">
-    <div class="max-w-7xl mx-auto px-4 text-center">
-      <p class="text-gray-500 text-sm">
-        © 2025 AGBABLI Yawo Emile | EMILE AG. Tous droits réservés.
-      </p>
-      <p class="text-gray-600 text-xs mt-2">
-        Développé avec passion ❤️ | ESGIS 3e année Systèmes Réseau
-      </p>
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">EMILE<span style="color:var(--accent)">.AG</span></div>
+        <div class="footer-text">AGBABLI Yawo Emile — Tous droits réservés © 2025</div>
+      </div>
+      <div class="footer-text">Développé avec passion · ESGIS 3e année Systèmes Réseau</div>
     </div>
   </footer>
 
   <script>
-    // ==================== MODULE: LOADER ====================
-    class Loader {
-      constructor() {
-        this.loader = document.getElementById('loader');
-        this.progress = document.querySelector('.loader-progress');
-        this.init();
-      }
-
-      init() {
-        let width = 0;
-        const interval = setInterval(() => {
-          width += Math.random() * 30;
-          if (width >= 100) {
-            width = 100;
-            clearInterval(interval);
-            setTimeout(() => this.hide(), 500);
-          }
-          this.progress.style.width = width + '%';
-        }, 200);
-      }
-
-      hide() {
-        gsap.to(this.loader, {
-          opacity: 0,
-          duration: 0.8,
-          onComplete: () => {
-            this.loader.style.display = 'none';
-            document.body.style.overflow = 'auto';
-          }
-        });
-      }
-    }
-
-    // ==================== MODULE: CUSTOM CURSOR ====================
-    class CustomCursor {
-      constructor() {
-        this.cursor = document.querySelector('.cursor');
-        this.follower = document.querySelector('.cursor-follower');
-        this.posX = 0;
-        this.posY = 0;
-        this.mouseX = 0;
-        this.mouseY = 0;
-        
-        if (window.innerWidth > 768) {
-          this.init();
-        }
-      }
-
-      init() {
-        document.addEventListener('mousemove', (e) => {
-          this.mouseX = e.clientX;
-          this.mouseY = e.clientY;
-        });
-
-        this.animate();
-
-        // Grow on hover
-        const hoverElements = document.querySelectorAll('a, button, .glass');
-        hoverElements.forEach(el => {
-          el.addEventListener('mouseenter', () => this.cursor.classList.add('cursor-grow'));
-          el.addEventListener('mouseleave', () => this.cursor.classList.remove('cursor-grow'));
-        });
-      }
-
-      animate() {
-        this.posX += (this.mouseX - this.posX) / 9;
-        this.posY += (this.mouseY - this.posY) / 9;
-
-        this.cursor.style.left = this.mouseX - 10 + 'px';
-        this.cursor.style.top = this.mouseY - 10 + 'px';
-        
-        this.follower.style.left = this.posX - 20 + 'px';
-        this.follower.style.top = this.posY - 20 + 'px';
-
-        requestAnimationFrame(() => this.animate());
-      }
-    }
-
-    // ==================== MODULE: NAVIGATION ====================
-    class Navigation {
-      constructor() {
-        this.nav = document.querySelector('nav');
-        this.burger = document.getElementById('burger');
-        this.mobileMenu = document.getElementById('mobile-menu');
-        this.navLinks = document.querySelectorAll('.nav-link');
-        this.sections = document.querySelectorAll('section');
-        this.init();
-      }
-
-      init() {
-        // Burger menu
-        this.burger.addEventListener('click', () => this.toggleMobileMenu());
-
-        // Close menu on link click
-        this.navLinks.forEach(link => {
-          link.addEventListener('click', () => {
-            this.mobileMenu.classList.add('hidden');
-            this.animateBurger(false);
-          });
-        });
-
-        // Scroll spy
-        window.addEventListener('scroll', () => this.handleScroll());
-      }
-
-      toggleMobileMenu() {
-        this.mobileMenu.classList.toggle('hidden');
-        this.animateBurger(!this.mobileMenu.classList.contains('hidden'));
-      }
-
-      animateBurger(isOpen) {
-        const spans = this.burger.querySelectorAll('span');
-        if (isOpen) {
-          spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-          spans[1].style.opacity = '0';
-          spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
-        } else {
-          spans[0].style.transform = 'none';
-          spans[1].style.opacity = '1';
-          spans[2].style.transform = 'none';
-        }
-      }
-
-      handleScroll() {
-        // Scrolled state
-        if (window.scrollY > 50) {
-          this.nav.classList.add('nav-scrolled');
-        } else {
-          this.nav.classList.remove('nav-scrolled');
-        }
-
-        // Active link
-        let current = '';
-        this.sections.forEach(section => {
-          const sectionTop = section.offsetTop - 100;
-          if (window.scrollY >= sectionTop) {
-            current = section.getAttribute('id');
-          }
-        });
-
-        this.navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-          }
-        });
-      }
-    }
-
-    // ==================== MODULE: MAGNETIC BUTTONS ====================
-    class MagneticButtons {
-      constructor() {
-        this.buttons = document.querySelectorAll('.btn-magnetic');
-        this.init();
-      }
-
-      init() {
-        this.buttons.forEach(button => {
-          button.addEventListener('mousemove', (e) => this.magnetize(e, button));
-          button.addEventListener('mouseleave', () => this.reset(button));
-        });
-      }
-
-      magnetize(e, button) {
-        const rect = button.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        
-        gsap.to(button, {
-          x: x * 0.3,
-          y: y * 0.3,
-          duration: 0.3
-        });
-      }
-
-      reset(button) {
-        gsap.to(button, {
-          x: 0,
-          y: 0,
-          duration: 0.3
-        });
-      }
-    }
-
-    // ==================== MODULE: SPLINE INTEGRATION ====================
-    class SplineManager {
-      constructor() {
-        this.splineScenes = {
-          hero: {
-            id: 'spline-hero',
-            url: 'SPLINE_URL_ROBOT_HERO' // TODO: Replace with actual URL
-          },
-          timeline: {
-            id: 'spline-timeline',
-            url: 'SPLINE_URL_ROBOT_TIMELINE' // TODO: Replace with actual URL
-          },
-          skills: {
-            id: 'spline-skills',
-            url: 'SPLINE_URL_ROBOT_SKILLS' // TODO: Replace with actual URL
-          },
-          project: {
-            id: 'spline-project',
-            url: 'SPLINE_URL_ROBOT_PROJECT' // TODO: Replace with actual URL
-          },
-          ceet: {
-            id: 'spline-ceet',
-            url: 'SPLINE_URL_ROBOT_CEET' // TODO: Replace with actual URL
-          },
-          contact: {
-            id: 'spline-contact',
-            url: 'SPLINE_URL_ROBOT_CONTACT' // TODO: Replace with actual URL
-          }
-        };
-
-        if (window.innerWidth >= 768) {
-          this.init();
-        }
-      }
-
-      async init() {
-        for (const [key, scene] of Object.entries(this.splineScenes)) {
-          await this.loadScene(scene.id, scene.url);
-        }
-      }
-
-      async loadScene(containerId, url) {
-        if (url.includes('SPLINE_URL_')) return; // Skip placeholder URLs
-
-        const container = document.getElementById(containerId);
-        if (!container) return;
-
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.style.width = '100%';
-          canvas.style.height = '100%';
-          container.appendChild(canvas);
-
-          const app = new window.SplineApp(canvas);
-          await app.load(url);
-
-          // Hero salute on load
-          if (containerId === 'spline-hero') {
-            app.setVariable('salute', true);
-          }
-
-          // Follow cursor for hero
-          if (containerId === 'spline-hero') {
-            document.addEventListener('mousemove', (e) => {
-              const x = (e.clientX / window.innerWidth) * 2 - 1;
-              const y = -(e.clientY / window.innerHeight) * 2 + 1;
-              app.setVariable('mouseX', x);
-              app.setVariable('mouseY', y);
-            });
-          }
-        } catch (error) {
-          console.warn(`Failed to load Spline scene ${containerId}:`, error);
-        }
-      }
-    }
-
-    // ==================== MODULE: SCROLL ANIMATIONS ====================
-    class ScrollAnimations {
-      constructor() {
-        gsap.registerPlugin(ScrollTrigger);
-        this.init();
-      }
-
-      init() {
-        // Timeline animations
-        gsap.utils.toArray('.timeline-item').forEach((item, i) => {
-          gsap.to(item, {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            delay: i * 0.2,
-            scrollTrigger: {
-              trigger: item,
-              start: 'top 80%',
-              toggleActions: 'play none none reverse'
-            }
-          });
-        });
-
-        // Progress bars
-        ScrollTrigger.batch('.progress-fill', {
-          onEnter: (batch) => {
-            batch.forEach(bar => {
-              const progress = bar.getAttribute('data-progress');
-              gsap.to(bar, {
-                width: progress + '%',
-                duration: 1.5,
-                ease: 'power3.out'
-              });
-            });
-          },
-          start: 'top 80%'
-        });
-
-        // Skills cards hover + robotic arm
-        const skillCards = document.querySelectorAll('.skill-card');
-        skillCards.forEach(card => {
-          card.addEventListener('mouseenter', () => {
-            const skill = card.getAttribute('data-skill');
-            // TODO: Trigger Spline robotic arm animation to point at skill
-            console.log(`Pointing to: ${skill}`);
-          });
-        });
-
-        // CEET bullets stagger
-        gsap.from('.ceet-bullet', {
-          opacity: 0,
-          x: -50,
-          stagger: 0.2,
-          duration: 0.8,
-          scrollTrigger: {
-            trigger: '#stage',
-            start: 'top 60%'
-          }
-        });
-
-        // Parallax on images
-        gsap.utils.toArray('img').forEach(img => {
-          gsap.to(img, {
-            y: 50,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: img,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1
-            }
-          });
-        });
-      }
-    }
-
-    // ==================== MODULE: FORM VALIDATION ====================
-    class FormValidator {
-      constructor() {
-        this.form = document.getElementById('contact-form');
-        this.init();
-      }
-
-      init() {
-        this.form.addEventListener('submit', (e) => this.validate(e));
-      }
-
-      validate(e) {
-        e.preventDefault();
-        let isValid = true;
-
-        const name = document.getElementById('name');
-        const email = document.getElementById('email');
-        const message = document.getElementById('message');
-
-        // Reset errors
-        [name, email, message].forEach(input => {
-          input.classList.remove('error');
-          document.getElementById(`${input.id}-error`).classList.add('hidden');
-        });
-
-        // Validate name
-        if (name.value.trim() === '') {
-          this.showError(name, 'name-error');
-          isValid = false;
-        }
-
-        // Validate email
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email.value)) {
-          this.showError(email, 'email-error');
-          isValid = false;
-        }
-
-        // Validate message
-        if (message.value.trim() === '') {
-          this.showError(message, 'message-error');
-          isValid = false;
-        }
-
-        if (isValid) {
-          this.submitForm();
-        }
-      }
-
-      showError(input, errorId) {
-        input.classList.add('error');
-        document.getElementById(errorId).classList.remove('hidden');
-      }
-
-      submitForm() {
-        // TODO: Trigger Spline messenger robot envelope animation
-        console.log('Sending envelope animation...');
-
-        // Simulate form submission
-        const button = this.form.querySelector('button');
-        const originalText = button.textContent;
-        button.textContent = 'Envoyé ✓';
-        button.style.background = 'linear-gradient(90deg, #00ff00, #00ff88)';
-        
-        setTimeout(() => {
-          button.textContent = originalText;
-          button.style.background = '';
-          this.form.reset();
-        }, 3000);
-      }
-    }
-
-    // ==================== INITIALIZATION ====================
-    document.addEventListener('DOMContentLoaded', () => {
-      // Initialize all modules
-      new Loader();
-      new CustomCursor();
-      new Navigation();
-      new MagneticButtons();
-      new SplineManager();
-      new ScrollAnimations();
-      new FormValidator();
-
-      console.log('%c🚀 EMILE AG Portfolio Loaded', 'color: #00F5FF; font-size: 16px; font-weight: bold;');
-      console.log('%cWelcome to the future ⚡', 'color: #8A2BE2; font-size: 12px;');
+    // ===== LOADER =====
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 400);
     });
 
-    // ==================== PERFORMANCE OPTIMIZATIONS ====================
-    // Disable heavy animations on low-end devices
-    if (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) {
-      document.body.classList.add('reduce-motion');
-    }
+    // ===== NAV =====
+    const nav = document.getElementById('nav');
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section');
 
-    // Lazy load images
-    if ('loading' in HTMLImageElement.prototype) {
-      const images = document.querySelectorAll('img[loading="lazy"]');
-      images.forEach(img => {
-        img.src = img.src;
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        burger.classList.remove('open');
+        mobileMenu.classList.remove('open');
       });
-    }
+    });
+
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 120) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+
+    // ===== REVEAL + SKILLS + TIMELINE =====
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+
+          // Skill bars
+          entry.target.querySelectorAll('.skill-fill').forEach(fill => {
+            fill.style.width = fill.dataset.width + '%';
+          });
+
+          // Timeline items
+          entry.target.querySelectorAll('.tl-item').forEach((item, i) => {
+            setTimeout(() => item.classList.add('visible'), i * 150);
+          });
+
+          // CEET bullets
+          entry.target.querySelectorAll('.ceet-list li').forEach((li, i) => {
+            setTimeout(() => li.classList.add('visible'), i * 100);
+          });
+
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Also observe timeline items directly (for timeline section)
+    const tlObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          tlObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.tl-item').forEach(el => tlObserver.observe(el));
+
+    // ===== FORM VALIDATION =====
+    const form = document.getElementById('contact-form');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      const fields = [
+        { id: 'name', error: 'name-error', test: v => v.trim() !== '' },
+        { id: 'email', error: 'email-error', test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+        { id: 'message', error: 'message-error', test: v => v.trim() !== '' }
+      ];
+
+      fields.forEach(f => {
+        const input = document.getElementById(f.id);
+        const error = document.getElementById(f.error);
+        const ok = f.test(input.value);
+        input.classList.toggle('error', !ok);
+        error.classList.toggle('show', !ok);
+        if (!ok) valid = false;
+      });
+
+      if (valid) {
+        const btn = form.querySelector('button[type="submit"]');
+        const original = btn.textContent;
+        btn.textContent = 'Message envoyé ✓';
+        btn.style.background = 'var(--accent-3)';
+        btn.style.color = '#0B0F14';
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.style.background = '';
+          btn.style.color = '';
+          form.reset();
+        }, 2800);
+      }
+    });
+
+    // ===== SMOOTH SCROLL OFFSET =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          const y = target.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      });
+    });
   </script>
-<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
 </body>
 </html>
